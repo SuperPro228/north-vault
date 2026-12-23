@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https: wss:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>North Vault</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">N</span><div><strong>North Vault</strong><small>Ethereum wallet</small></div></div><span id="status" class="pill">Заблокирован</span></header>
+  <main>
+    <section class="hero"><div class="eyebrow">ЛИЧНЫЙ КОШЕЛЁК</div><h1>Ваш цифровой сейф</h1><p>Ключ остаётся на устройстве. Синхронизация передаёт только зашифрованный контейнер.</p></section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="locked" class="card">
+      <h2>Доступ к кошельку</h2>
+      <form id="accessForm"><label>Пароль контейнера<input id="password" type="password" autocomplete="current-password" minlength="12" required placeholder="Не менее 12 символов"></label>
+      <label>Повтор пароля при создании<input id="passwordRepeat" type="password" autocomplete="new-password" placeholder="Повторите пароль"></label>
+      <button id="accessButton" type="submit">Разблокировать</button></form>
+      <div class="actions"><button id="create" class="secondary" type="button">Создать кошелёк</button><label class="file secondary">Восстановить файл<input id="restore" type="file" accept=".json,application/json"></label></div>
+      <p class="muted">При создании введённый пароль станет паролем нового контейнера. Сохраните резервную копию и пароль отдельно.</p>
+    </section>
+    <section id="wallet" class="card" hidden>
+      <div class="row"><h2>Баланс</h2><button id="lock" class="secondary compact">Заблокировать</button></div>
+      <label>Сеть<select id="network"><option value="sepolia">Sepolia · тестовая</option><option value="mainnet">Ethereum · основная</option></select></label>
+      <div id="balance" class="balance">— ETH</div>
+      <div class="address" id="address"></div>
+      <div class="actions"><button id="copy" class="secondary">Копировать адрес</button><button id="refresh" class="secondary">Обновить баланс</button><button id="backup" class="secondary">Резервная копия</button></div>
+    </section>
+    <section id="sendCard" class="card" hidden>
+      <h2>Отправить ETH</h2>
+      <form id="sendForm"><label>Адрес получателя<input id="recipient" autocomplete="off" spellcheck="false" placeholder="0x…" required></label>
+      <label>Сумма ETH<input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.01" required></label>
+      <button type="submit">Проверить перевод</button></form>
+      <div id="review" hidden><pre id="reviewText"></pre><div class="actions"><button id="confirmSend">Подписать и отправить</button><button id="cancelSend" class="secondary">Отмена</button></div></div>
+    </section>
+    <section class="card">
+      <h2>Облачная синхронизация</h2><p class="muted">Firebase Authentication и Cloud Firestore. Пароль кошелька хранится только у вас.</p>
+      <details><summary>Настройка Firebase</summary><form id="configForm"><label>Конфигурация веб-приложения (JSON)<textarea id="configInput" rows="5" placeholder='{"apiKey":"…","authDomain":"…","projectId":"…","appId":"…"}'></textarea></label><button class="secondary" type="submit">Сохранить настройки</button></form></details>
+      <div id="cloudState" class="muted">Firebase не настроен</div>
+      <form id="authForm"><label>Email<input id="email" type="email" autocomplete="email" required></label><label>Пароль аккаунта Firebase<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label>
+      <div class="actions"><button type="submit">Войти</button><button id="register" class="secondary" type="button">Регистрация</button></div></form>
+      <div id="cloudActions" class="actions" hidden><button id="sync" class="secondary">Синхронизировать</button><button id="pull" class="secondary">Загрузить из облака</button><button id="logout" class="secondary">Выйти</button></div>
+    </section>
+    <footer>Проверьте адрес и сеть перед переводом. Транзакции необратимы. Используйте тестовую сеть для проверки.</footer>
+  </main>
+</body>
+</html>
