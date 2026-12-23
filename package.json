@@ -1,0 +1,19 @@
+{
+  "name": "crypto-wallet",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "ethers": "^6.18.0",
+    "firebase": "^13.5.1"
+  },
+  "private": true
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+native/generated/
+*.exe
+*.pdb
+.firebase/
+work/
+.firebaserc
+firebase-debug.log*

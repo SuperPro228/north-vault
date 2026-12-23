@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validVault(v) {
+      return v is map && v.keys().hasOnly(['version', 'kdf', 'iterations', 'salt', 'iv', 'ciphertext'])
+        && v.version == 1 && v.kdf == 'PBKDF2-SHA256' && v.iterations == 600000
+        && v.salt is string && v.salt.size() == 24
+        && v.iv is string && v.iv.size() == 16
+        && v.ciphertext is string && v.ciphertext.size() == 112;
+    }
+    match /wallets/{uid} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid)
+        && request.resource.data.keys().hasOnly(['vault', 'rev', 'parent'])
+        && validVault(request.resource.data.vault)
+        && request.resource.data.rev is string && request.resource.data.rev.size() == 36
+        && request.resource.data.parent is string && request.resource.data.parent.size() <= 36;
+      allow delete: if owner(uid);
+    }
+  }
+}
